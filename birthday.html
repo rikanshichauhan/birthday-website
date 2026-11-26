@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday</title>
+
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      text-align: center;
+      background-color: lavender;
+    }
+
+    h1 {
+      color: deeppink;
+      font-size: 45px;
+    }
+
+    /* The cake moves up and down */
+    #cake {
+      font-size: 60px;
+      animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* White box for each section */
+    .box {
+      background-color: white;
+      width: 450px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      color: white;
+      background-color: deeppink;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: purple;
+    }
+
+    /* Candle buttons: big emoji, no background */
+    .candle {
+      font-size: 50px;
+      background-color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #gift {
+      font-size: 80px;
+      cursor: pointer;
+    }
+
+    /* Falling emojis (always falling) */
+    .fall {
+      position: fixed;
+      top: -50px;
+      font-size: 40px;
+      animation: fall 4s infinite;
+    }
+    @keyframes fall {
+      0%   { top: -50px; }
+      100% { top: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Falling emojis -->
+  <p class="fall" style="left: 10%;">🎈</p>
+  <p class="fall" style="left: 30%; animation-delay: 1s;">🎉</p>
+  <p class="fall" style="left: 50%; animation-delay: 2s;">🎊</p>
+  <p class="fall" style="left: 70%; animation-delay: 0.5s;">⭐</p>
+  <p class="fall" style="left: 90%; animation-delay: 1.5s;">💖</p>
+ 
+  <div class="box">
+    <h2>Pick a theme</h2>
+    <button class="btn" onclick="changeTheme('pink')">Pink</button>
+    <button class="btn" onclick="changeTheme('lightblue')">Blue</button>
+    <button class="btn" onclick="changeTheme('lightgreen')">Green</button>
+    <button class="btn" onclick="changeTheme('orange')">Orange</button>
+  </div>
+
+  <!-- Heading -->
+  <p id="cake">🎂</p>
+  <h1 id="title">Happy Birthday!</h1>
+  <p id="subtitle">Type a name and click the button</p>
+
+  <!-- Section 1: Name -->
+  <div class="box">
+    <input type="text" id="nameInput" placeholder="Enter a name">
+    <button class="btn" onclick="setName()">Make it personal</button>
+  </div>
+
+  <!-- Section 2: Candles -->
+  <div class="box">
+    <h2>Blow out the candles</h2>
+    <p>Click each candle to blow it out!</p>
+    <button class="candle" id="candle1" onclick="blowCandle('candle1')">🕯️</button>
+    <button class="candle" id="candle2" onclick="blowCandle('candle2')">🕯️</button>
+    <button class="candle" id="candle3" onclick="blowCandle('candle3')">🕯️</button>
+    <p id="candleMsg"></p>
+    <button class="btn" onclick="lightAgain()">Light again</button>
+  </div>
+
+  <!-- Section 3: Gift -->
+  <div class="box">
+    <h2>Open your gift</h2>
+    <p id="gift" onclick="openGift()">🎁</p>
+    <p id="wish">Click the gift to see a surprise!</p>
+  </div>
+
+<script>
+  // ---------- 1. Change the name ----------
+  function setName() {
+    var name = document.getElementById("nameInput").value;
+
+    if (name == "") {
+      document.getElementById("subtitle").innerHTML = "Please type a name first!";
+    } else {
+      document.getElementById("title").innerHTML = "Happy Birthday, " + name + "!";
+      document.getElementById("subtitle").innerHTML = "Wishing you a day full of joy and cake!";
+    }
+  }
+
+  // ---------- 2. Candles ----------
+  var blown = 0;   // how many candles are blown out
+
+  function blowCandle(id) {
+    // if this candle is still lit, blow it out
+    if (document.getElementById(id).innerHTML != "💨") {
+      document.getElementById(id).innerHTML = "💨";
+      blown = blown + 1;
+    }
+
+    if (blown == 3) {
+      document.getElementById("candleMsg").innerHTML = "Wish made! May it come true!";
+    } else {
+      document.getElementById("candleMsg").innerHTML = blown + " of 3 blown out";
+    }
+  }
+
+  function lightAgain() {
+    document.getElementById("candle1").innerHTML = "🕯️";
+    document.getElementById("candle2").innerHTML = "🕯️";
+    document.getElementById("candle3").innerHTML = "🕯️";
+    document.getElementById("candleMsg").innerHTML = "";
+    blown = 0;
+  }
+
+  // ---------- 3. Gift ----------
+  function openGift() {
+    document.getElementById("gift").innerHTML = "🎉";
+    document.getElementById("wish").innerHTML = "May all your dreams come true!";
+  }
+
+  // ---------- 4. Theme ----------
+  function changeTheme(color) {
+    document.body.style.backgroundColor = color;
+  }
+</script>
+
+</body>
+</html>
